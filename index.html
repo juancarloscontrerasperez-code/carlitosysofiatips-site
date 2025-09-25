@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carlitos & Sofía – Academia Piloto</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo">C&S</div>
+        <div>
+          <div style="font-weight:800">Carlitos & Sofía Tips</div>
+          <div style="opacity:.7;font-size:12px">Academia Piloto</div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="card">
+      <h1>Bienvenido/a</h1>
+      <p>Este piloto contiene 2 módulos del curso <strong>Control de Acceso</strong>. Para empezar, necesitamos tus datos.</p>
+      <form id="loginForm" class="grid" style="margin-top:12px">
+        <div class="row">
+          <div><label>Nombre<br><input name="name" placeholder="Nombre y apellido (opcional)"></label></div>
+          <div><label>Empresa<br><input name="company" placeholder="Ej.: Prosegur / Cosepa"></label></div>
+        </div>
+        <div class="full"><label>Email (obligatorio)<br><input name="email" required placeholder="tu@correo.com"></label></div>
+        <div class="full"><button class="cta">Ingresar al curso</button></div>
+      </form>
+    </div>
+
+    <footer>© <span id="y"></span> Carlitos & Sofía Tips – Piloto educativo</footer>
+  </div>
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

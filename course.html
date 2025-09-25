@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curso – Control de Acceso (Piloto)</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo">C&S</div>
+        <div>
+          <div style="font-weight:800">Carlitos & Sofía Tips</div>
+          <div style="opacity:.7;font-size:12px">Academia Piloto</div>
+        </div>
+      </div>
+      <div>
+        <a href="index.html">Inicio</a>
+      </div>
+    </nav>
+
+    <div class="card">
+      <h1 id="courseTitle">Curso</h1>
+      <div id="welcome" class="badge">Hola</div>
+      <p>Para aprobar cada módulo necesitas <strong>ver al menos el 80% del video</strong> y obtener <strong>≥ 70%</strong> en el examen.</p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Módulo</th><th style="width:40%">Progreso de video</th><th>Examen</th><th style="width:150px"></th>
+          </tr>
+        </thead>
+        <tbody id="modulesBody"></tbody>
+      </table>
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:10px">
+        <button id="export">Exportar progreso</button>
+        <button id="reset">Reiniciar progreso</button>
+      </div>
+      <hr>
+      <div class="center" id="medalWrap"></div><div class="center" id="trophyWrap" style="margin-top:10px"></div>
+    </div>
+
+    <footer>© <span id="y"></span> Carlitos & Sofía Tips – Piloto educativo</footer>
+  </div>
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+    // Mostrar medalla si el curso está completado
+    const courseId = (window.CYS_CONFIG || {}).course?.id;
+    const hasMedal = localStorage.getItem("cys_medal_"+courseId)==="true";
+    if(hasMedal){
+      const m = document.getElementById("medalWrap");
+      m.innerHTML = '<div class="badge" style="font-size:14px;padding:10px 14px">🏅 ¡Curso piloto completado!</div>';
+    }
+  </script>
+  <script>
+    // Trofeo final v0.3
+    const courseId2 = (window.CYS_CONFIG || {}).course?.id;
+    const hasTrophy = localStorage.getItem("cys_trophy_"+courseId2)==="true";
+    if(hasTrophy){
+      const t = document.getElementById("trophyWrap");
+      t.innerHTML = '<div class="badge" style="font-size:14px;padding:10px 14px">🏆 ¡Curso completado con trofeo!</div>';
+    }
+  </script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

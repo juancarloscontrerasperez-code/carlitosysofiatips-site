@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lección – Control de Acceso</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo">C&S</div>
+        <div>
+          <div style="font-weight:800">Carlitos & Sofía Tips</div>
+          <div style="opacity:.7;font-size:12px">Academia Piloto</div>
+        </div>
+      </div>
+      <div>
+        <a href="course.html">Volver al curso</a>
+      </div>
+    </nav>
+
+    <div class="card">
+      <h1 id="lessonTitle">Lección</h1>
+
+      <div class="row">
+        <div class="full" id="videoWrap"></div>
+        <div class="full">
+          <div class="badge">Video visto: <span id="watchedPct">0%</span></div>
+          <div class="progress" style="margin-top:6px"><div id="barWatched" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <a id="guideLink" class="cta" href="#" target="_blank">Descargar Guía (PDF)</a>
+      </div>
+
+      <h2 style="margin-top:18px">Examen</h2>
+      <div id="quizWrap" class="quiz"></div>
+      <button id="submitQuiz" class="cta" style="margin-top:8px">Enviar respuestas</button>
+      <div id="result" style="margin-top:10px;font-weight:700"></div>
+      <div id="criteria" style="margin-top:6px"></div>
+      <button id="continue" class="cta hidden" style="margin-top:14px">Continuar</button>
+    </div>
+
+    <footer>© <span id="y"></span> Carlitos & Sofía Tips – Piloto educativo</footer>
+  </div>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
